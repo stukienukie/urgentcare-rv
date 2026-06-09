@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urgent Care RV Repair & Solar | Scott Harris | (831) 588-3148</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --amber: #f59e0b;
+            --amber-light: #fbbf24;
+            --white: #ffffff;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --green: #10b981;
+            --blue: #3b82f6;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fff;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            background: var(--amber);
+            color: var(--navy);
+            text-align: center;
+            padding: 9px 24px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .top-bar a { color: var(--navy); font-weight: 800; text-decoration: none; }
+
+        /* NAV */
+        nav {
+            background: var(--navy);
+            border-bottom: 3px solid var(--amber);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+        .nav-logo {
+            color: white;
+            font-size: 17px;
+            font-weight: 800;
+            padding: 16px 0;
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+        .nav-logo span { color: var(--amber); }
+        .nav-links { display: flex; gap: 0; list-style: none; }
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 20px 13px;
+            display: block;
+            transition: color 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .nav-links a:hover { color: var(--amber); }
+        .nav-cta {
+            background: var(--amber) !important;
+            color: var(--navy) !important;
+            font-weight: 800 !important;
+            border-radius: 4px;
+            margin-left: 8px;
+        }
+        .nav-cta:hover { background: var(--amber-light) !important; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(150deg, rgba(8,18,34,0.88) 0%, rgba(20,50,80,0.82) 50%, rgba(10,18,32,0.90) 100%), url('https://images.unsplash.com/photo-1515172128886-07c606bb4eb3?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat;
+            color: white;
+            padding: 88px 24px 68px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 100%, rgba(245,158,11,0.07) 0%, transparent 65%);
+        }
+        .hero-content { position: relative; max-width: 820px; margin: 0 auto; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(245,158,11,0.12);
+            border: 1px solid rgba(245,158,11,0.35);
+            color: var(--amber);
+            padding: 7px 18px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+        .hero h1 {
+            font-size: clamp(34px, 5.5vw, 56px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 18px;
+            letter-spacing: -1px;
+        }
+        .hero h1 span { color: var(--amber); }
+        .hero-subtitle {
+            font-size: 19px;
+            color: #94a3b8;
+            margin-bottom: 36px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--amber);
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 17px;
+            padding: 17px 36px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 24px rgba(245,158,11,0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,158,11,0.55); }
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 17px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 2px solid rgba(255,255,255,0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: border-color 0.2s;
+        }
+        .btn-secondary:hover { border-color: rgba(255,255,255,0.7); }
+        .hero-stats {
+            display: flex;
+            gap: 0;
+            justify-content: center;
+            margin-top: 52px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .hero-stat {
+            text-align: center;
+            padding: 0 40px;
+            border-right: 1px solid rgba(255,255,255,0.08);
+        }
+        .hero-stat:last-child { border-right: none; }
+        .hero-stat-num { font-size: 38px; font-weight: 900; color: var(--amber); line-height: 1; }
+        .hero-stat-label { font-size: 12px; color: #64748b; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* TRUST BAR */
+        .trust-bar {
+            background: var(--navy-light);
+            padding: 22px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .trust-bar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 36px;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+        .trust-icon { font-size: 16px; }
+
+        /* SECTIONS */
+        section { padding: 88px 24px; }
+        .section-inner { max-width: 1200px; margin: 0 auto; }
+        .section-label {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--amber);
+            margin-bottom: 12px;
+        }
+        h2 {
+            font-size: clamp(28px, 3.5vw, 40px);
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+        }
+        .section-desc {
+            font-size: 17px;
+            color: var(--gray-600);
+            margin-top: 14px;
+            max-width: 580px;
+            line-height: 1.7;
+        }
+        .section-header { margin-bottom: 56px; }
+
+        /* SOLAR SECTION */
+        .solar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+            align-items: start;
+        }
+        .component-list { list-style: none; margin-top: 36px; }
+        .component-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .component-item:last-child { border-bottom: none; }
+        .component-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(245,158,11,0.08);
+            border: 1px solid rgba(245,158,11,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .component-name { font-weight: 700; font-size: 15px; color: var(--navy); }
+        .component-desc { font-size: 13px; color: var(--gray-600); margin-top: 3px; line-height: 1.6; }
+
+        /* DIAGRAM */
+        .diagram-container {
+            background: var(--navy);
+            border-radius: 14px;
+            padding: 32px 28px 28px;
+            box-shadow: 0 24px 64px rgba(15,23,42,0.25);
+            position: sticky;
+            top: 76px;
+        }
+        .diagram-title {
+            color: var(--amber);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .info-box {
+            background: var(--gray-100);
+            border-left: 4px solid var(--amber);
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+        .info-box strong { color: var(--navy); }
+
+        /* CUSTOM FITTED */
+        .custom-section { background: var(--navy); }
+        .custom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .custom-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 12px;
+            padding: 32px 28px;
+            text-align: center;
+            transition: background 0.2s;
+        }
+        .custom-card:hover { background: rgba(255,255,255,0.07); }
+        .custom-card-icon { font-size: 44px; margin-bottom: 18px; display: block; }
+        .custom-card h3 { color: white; font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .custom-card p { color: #64748b; font-size: 14px; line-height: 1.7; }
+
+        /* SERVICES */
+        .services-section { background: var(--gray-100); }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            border: 1px solid var(--gray-200);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .service-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.09); transform: translateY(-2px); }
+        .service-icon { font-size: 34px; margin-bottom: 14px; display: block; }
+        .service-card h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+        .service-list { list-style: none; }
+        .service-list li {
+            font-size: 13px;
+            color: var(--gray-600);
+            padding: 5px 0 5px 18px;
+            position: relative;
+            line-height: 1.5;
+        }
+        .service-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--amber);
+            font-size: 11px;
+            top: 6px;
+        }
+
+        /* BRANDS */
+        .brands-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 48px; }
+        .brand-card {
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            padding: 20px 16px;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+        .brand-card:hover { border-color: var(--amber); }
+        .brand-card.featured { border-color: var(--amber); background: rgba(245,158,11,0.03); }
+        .brand-name { font-weight: 800; font-size: 15px; color: var(--navy); margin-bottom: 6px; margin-top: 4px; }
+        .brand-badge {
+            display: inline-block;
+            background: var(--amber);
+            color: var(--navy);
+            font-size: 9px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .brand-badge.gray { background: var(--gray-200); color: var(--gray-700); }
+        .brand-desc { font-size: 12px; color: var(--gray-600); line-height: 1.6; margin-top: 8px; }
+
+        /* AM SOLAR CALLOUT */
+        .am-solar-callout {
+            background: var(--navy);
+            border-radius: 14px;
+            padding: 40px 44px;
+            margin-top: 40px;
+            border-left: 4px solid var(--amber);
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .quote-icon { font-size: 52px; line-height: 0.8; color: var(--amber); flex-shrink: 0; margin-top: 8px; }
+        .am-solar-callout p { color: #cbd5e1; font-size: 16px; line-height: 1.8; font-style: italic; }
+        .am-solar-callout cite { color: var(--amber); font-style: normal; font-weight: 700; font-size: 13px; display: block; margin-top: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* ABOUT */
+        .about-section { background: var(--navy); color: white; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: start; }
+        .about-section h2 { color: white; }
+        .about-section .section-desc { color: #94a3b8; }
+        .credentials-list { list-style: none; margin-top: 32px; }
+        .credential-item {
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .credential-item:last-child { border-bottom: none; }
+        .credential-check { color: var(--amber); font-size: 14px; flex-shrink: 0; margin-top: 3px; }
+        .credential-text { font-size: 14px; color: #94a3b8; line-height: 1.6; }
+        .credential-text strong { color: white; }
+        .service-area-box {
+            background: rgba(245,158,11,0.08);
+            border: 1px solid rgba(245,158,11,0.25);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-top: 28px;
+        }
+        .service-area-box h4 { color: var(--amber); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+        .service-area-box p { color: #94a3b8; font-size: 14px; line-height: 1.7; }
+        .about-info-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 16px;
+        }
+        .about-info-card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--amber); margin-bottom: 10px; }
+        .about-info-card p { color: #94a3b8; font-size: 14px; line-height: 1.8; }
+
+        /* INSPECTIONS */
+        .inspections-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+        .inspect-callout {
+            background: var(--gray-100);
+            border-radius: 16px;
+            padding: 48px 40px;
+            text-align: center;
+        }
+        .inspect-callout .icon { font-size: 64px; margin-bottom: 20px; display: block; }
+        .inspect-callout h3 { font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+        .inspect-callout p { color: var(--gray-600); font-size: 15px; margin-bottom: 32px; line-height: 1.7; }
+
+        /* CONSULTING */
+        .consulting-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+        .option-list { list-style: none; margin-top: 28px; }
+        .option-item {
+            background: var(--gray-100);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .option-num {
+            width: 30px;
+            height: 30px;
+            background: var(--amber);
+            color: var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .option-item h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+        .option-item p { font-size: 13px; color: var(--gray-600); line-height: 1.6; }
+        .consult-cta-box {
+            background: var(--gray-100);
+            border-radius: 16px;
+            padding: 40px;
+            position: sticky;
+            top: 88px;
+        }
+        .consult-cta-box h3 { font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+        .consult-cta-box > p { color: var(--gray-600); font-size: 15px; margin-bottom: 24px; line-height: 1.7; }
+        .ready-list { list-style: none; margin-top: 12px; }
+        .ready-list li { font-size: 13px; color: var(--gray-600); padding: 5px 0; }
+        .ready-list li::before { content: '→ '; color: var(--amber); font-weight: 700; }
+
+        /* BADGES STRIP */
+        .badges-strip { background: var(--gray-100); padding: 40px 24px; border-top: 1px solid var(--gray-200); }
+        .badges-strip-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: stretch;
+        }
+        .badge-item {
+            text-align: center;
+            padding: 18px 24px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid var(--gray-200);
+            min-width: 150px;
+        }
+        .badge-title { font-weight: 800; font-size: 14px; color: var(--navy); }
+        .badge-sub { font-size: 11px; color: var(--gray-600); margin-top: 4px; }
+
+        /* CTA SECTION */
+        .cta-section {
+            background: linear-gradient(135deg, var(--amber) 0%, #d97706 100%);
+            padding: 88px 24px;
+            text-align: center;
+        }
+        .cta-section h2 { color: var(--navy); font-size: clamp(28px,4vw,44px); }
+        .cta-section p { color: rgba(15,23,42,0.7); font-size: 18px; margin: 18px auto 44px; max-width: 520px; line-height: 1.7; }
+        .btn-cta-dark {
+            background: var(--navy);
+            color: white;
+            font-weight: 800;
+            font-size: 20px;
+            padding: 22px 52px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+        .btn-cta-dark:hover { transform: translateY(-3px); }
+        .cta-note { font-size: 13px; color: rgba(15,23,42,0.5); margin-top: 22px; }
+
+        /* CONTACT */
+        .contact-section { background: var(--navy); color: white; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+        .contact-section h2 { color: white; }
+        .contact-section .section-desc { color: #94a3b8; }
+        .contact-info-list { list-style: none; margin-top: 36px; }
+        .contact-info-item {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+        .contact-info-item:last-child { border-bottom: none; }
+        .contact-info-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+        .contact-info-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: #475569; margin-bottom: 5px; }
+        .contact-info-value { font-size: 16px; font-weight: 700; color: white; }
+        .contact-info-sub { font-size: 13px; color: #64748b; margin-top: 4px; }
+        .contact-callout {
+            background: rgba(245,158,11,0.08);
+            border: 1px solid rgba(245,158,11,0.25);
+            border-radius: 16px;
+            padding: 44px 40px;
+            text-align: center;
+        }
+        .contact-callout h3 { color: white; font-size: 24px; font-weight: 800; margin-bottom: 12px; }
+        .contact-callout > p { color: #94a3b8; font-size: 15px; margin-bottom: 36px; line-height: 1.7; }
+        .big-phone {
+            display: block;
+            color: var(--amber);
+            font-size: 38px;
+            font-weight: 900;
+            text-decoration: none;
+            margin-bottom: 28px;
+            letter-spacing: -1px;
+        }
+        .btn-call {
+            background: var(--amber);
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 17px;
+            padding: 18px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: block;
+        }
+        .btn-call:hover { background: var(--amber-light); }
+        .appt-note { font-size: 13px; color: #475569; margin-top: 18px; line-height: 1.6; }
+
+        /* FOOTER */
+        footer {
+            background: #050d1a;
+            color: #334155;
+            padding: 40px 24px;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-brand { font-weight: 700; color: #64748b; font-size: 15px; }
+        .footer-brand span { color: var(--amber); }
+        .footer-links { display: flex; gap: 24px; }
+        .footer-links a { color: #334155; text-decoration: none; font-size: 13px; }
+        .footer-links a:hover { color: #64748b; }
+        .footer-copy { font-size: 12px; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .solar-grid, .about-grid, .consulting-grid, .contact-grid, .inspections-grid { grid-template-columns: 1fr; gap: 40px; }
+            .diagram-container { position: static; }
+            .consult-cta-box { position: static; }
+        }
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .brands-grid { grid-template-columns: 1fr 1fr; }
+            .custom-grid { grid-template-columns: 1fr; }
+            .hero-stats { gap: 0; flex-wrap: wrap; }
+            .hero-stat { padding: 12px 20px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); width: 50%; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 480px) {
+            .services-grid, .brands-grid { grid-template-columns: 1fr; }
+        }
+
+        /* GALLERY */
+        .gallery-section { background: var(--navy); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            aspect-ratio: 4/3;
+            background: var(--navy-light);
+        }
+        .gallery-item.wide { grid-column: span 2; aspect-ratio: 16/9; }
+        .gallery-item.tall { grid-row: span 2; aspect-ratio: auto; }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.04); }
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(15,23,42,0.85));
+            padding: 20px 16px 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+        .gallery-item-label { color: white; font-size: 13px; font-weight: 600; }
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-item.wide { grid-column: span 2; }
+            .gallery-item.tall { grid-row: span 1; aspect-ratio: 4/3; }
+        }
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item.wide { grid-column: span 1; }
+        }
+
+        /* LOCATION SPLIT */
+        .location-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+        .location-card {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .location-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .location-card-info {
+            padding: 16px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+        }
+        .location-card-season { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--amber); margin-bottom: 4px; }
+        .location-card-place { font-size: 15px; font-weight: 700; color: white; }
+        .location-card-sub { font-size: 12px; color: #64748b; margin-top: 3px; }
+        @media (max-width: 480px) { .location-split { grid-template-columns: 1fr; } }
+
+        /* SOLAR PHOTO */
+        .solar-photo {
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .solar-photo img { width: 100%; height: 220px; object-fit: cover; display: block; }
+
+        /* HERO PHOTO STRIP (full-width beneath hero text, above trust bar) */
+        .hero-photo-strip {
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+        }
+        .hero-photo-strip img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 60%;
+            display: block;
+        }
+        .hero-photo-strip::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(15,23,42,0.35) 0%, transparent 40%, rgba(15,23,42,0.5) 100%);
+        }
+        .hero-photo-caption {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            background: rgba(245,158,11,0.9);
+            color: #0f172a;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 100px;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    By appointment only &nbsp;·&nbsp; Call Scott directly: <a href="tel:8315883148">(831) 588-3148</a>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">Urgent Care <span>RV Repair &amp; Solar</span></a>
+        <ul class="nav-links">
+            <li><a href="#solar">Solar</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#inspections">Inspections</a></li>
+            <li><a href="#consulting">Consulting</a></li>
+            <li><a href="#about">About Scott</a></li>
+            <li><a href="#contact" class="nav-cta">Call Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">Oregon Coast &nbsp;·&nbsp; Sonoran Desert &nbsp;·&nbsp; Five Months Each</div>
+        <h1>RV Solar Specialist.<br><span>Custom-Fitted. On-Site.</span></h1>
+        <p class="hero-subtitle">Mobile RV solar installation and repair by appointment. Every system is designed and built specifically for your RV, your power needs, and how you travel.</p>
+        <div class="hero-ctas">
+            <a href="tel:8315883148" class="btn-primary">&#128222; Call Scott: (831) 588-3148</a>
+            <a href="#solar" class="btn-secondary">&#8595; View Solar Systems</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-num">11+</div>
+                <div class="hero-stat-label">Years in Newport</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">11yr</div>
+                <div class="hero-stat-label">Victron Experience</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">100%</div>
+                <div class="hero-stat-label">Mobile &amp; On-Site</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">RVTC</div>
+                <div class="hero-stat-label">Certified Master Tech</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HERO PHOTO STRIP -->
+<div class="hero-photo-strip">
+    <img src="https://images.unsplash.com/photo-1596470689751-54f9687c1b7f?w=1600&auto=format&fit=crop&q=80" alt="RV with solar panels parked in scenic location">
+    <div class="hero-photo-caption">Custom Solar Systems &mdash; Installed On-Site at Your RV</div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+    <div class="trust-bar-inner">
+        <div class="trust-item"><span class="trust-icon">&#127942;</span> RVTC Certified Master RV Technician</div>
+        <div class="trust-item"><span class="trust-icon">&#9728;&#65039;</span> Certified Solar Installer</div>
+        <div class="trust-item"><span class="trust-icon">&#128267;</span> Authorized Epoch Battery Dealer</div>
+        <div class="trust-item"><span class="trust-icon">&#9889;</span> Victron Energy Expert &mdash; 11 Years</div>
+        <div class="trust-item"><span class="trust-icon">&#128737;&#65039;</span> Fully Insured</div>
+    </div>
+</div>
+
+<!-- SOLAR SYSTEMS -->
+<section id="solar" style="background:white;">
+    <div class="section-inner">
+        <div class="solar-grid">
+            <div>
+                <div class="section-label">Custom Solar Systems</div>
+                <h2>Designed for Your RV.<br>Built to Last.</h2>
+                <p class="section-desc">Every system is custom-fitted to your specific RV, your power usage, and where you camp. No packages, no price lists &mdash; just the right system for you.</p>
+                <ul class="component-list">
+                    <li class="component-item">
+                        <div class="component-icon">&#9728;&#65039;</div>
+                        <div>
+                            <div class="component-name">Solar Panels &mdash; Rich Solar</div>
+                            <div class="component-desc">High-efficiency monocrystalline panels. Count and layout custom-designed for your specific roof. Maximum output for your available space.</div>
+                        </div>
+                    </li>
+                    <li class="component-item">
+                        <div class="component-icon">&#9889;</div>
+                        <div>
+                            <div class="component-name">Victron Smart Solar MPPT Controllers</div>
+                            <div class="component-desc">Maximum power point tracking for peak panel efficiency. Monitored and configured remotely via VictronConnect app. Smart charging profiles protect your battery bank.</div>
+                        </div>
+                    </li>
+                    <li class="component-item">
+                        <div class="component-icon">&#128267;</div>
+                        <div>
+                            <div class="component-name">Epoch Lithium Batteries</div>
+                            <div class="component-desc">Authorized Epoch dealer. LiFePO4 lithium iron phosphate &mdash; dramatically more usable capacity, lighter weight, and a much longer cycle life than lead-acid.</div>
+                        </div>
+                    </li>
+                    <li class="component-item">
+                        <div class="component-icon">&#128268;</div>
+                        <div>
+                            <div class="component-name">Victron MultiPlus Inverter/Charger</div>
+                            <div class="component-desc">Converts battery power to AC. Charges from shore power. Seamless transfer switching. Run your air conditioner, microwave, and more on battery. MultiPlus and MultiPlus II available.</div>
+                        </div>
+                    </li>
+                    <li class="component-item">
+                        <div class="component-icon">&#128202;</div>
+                        <div>
+                            <div class="component-name">Cerbo GX System Monitor</div>
+                            <div class="component-desc">5&rdquo; or 7&rdquo; color touchscreen showing your complete system in real time &mdash; solar input, battery state, load draw, and more. Remote monitoring via VRM portal available.</div>
+                        </div>
+                    </li>
+                    <li class="component-item">
+                        <div class="component-icon">&#10052;&#65039;</div>
+                        <div>
+                            <div class="component-name">Micro-Air EasyStart &amp; EasyTouch</div>
+                            <div class="component-desc">Authorized dealer-installer. EasyStart soft starter dramatically reduces A/C startup surge &mdash; making it possible to run your rooftop air conditioner on battery and inverter power.</div>
+                        </div>
+                    </li>
+                    <li class="component-item">
+                        <div class="component-icon">&#128494;</div>
+                        <div>
+                            <div class="component-name">Victron DC-DC Charger</div>
+                            <div class="component-desc">Charge your house battery bank from your chassis alternator while driving. Keeps your batteries topped up on travel days without putting strain on the alternator.</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <div class="solar-photo">
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&auto=format&fit=crop&q=80" alt="Solar panels installed on roof" loading="lazy">
+                </div>
+                <div class="diagram-container">
+                    <div class="diagram-title">&#9726; Typical RV Solar System &mdash; Component Overview</div>
+                    <svg viewBox="0 0 420 580" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+
+                        <!-- ROOF LABEL -->
+                        <text x="210" y="18" text-anchor="middle" fill="#475569" font-size="10" font-family="sans-serif" font-weight="600" letter-spacing="2">RV ROOF</text>
+                        <line x1="30" y1="22" x2="390" y2="22" stroke="#1e293b" stroke-width="1"/>
+
+                        <!-- SOLAR PANEL 1 -->
+                        <rect x="20" y="30" width="100" height="60" rx="4" fill="#0f2744" stroke="#f59e0b" stroke-width="1.5"/>
+                        <!-- grid lines -->
+                        <line x1="40" y1="30" x2="40" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="60" y1="30" x2="60" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="80" y1="30" x2="80" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="100" y1="30" x2="100" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="20" y1="50" x2="120" y2="50" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="20" y1="70" x2="120" y2="70" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <text x="70" y="57" text-anchor="middle" fill="#f59e0b" font-size="9" font-family="sans-serif" font-weight="700">PANEL 1</text>
+                        <text x="70" y="71" text-anchor="middle" fill="#64748b" font-size="8" font-family="sans-serif">Rich Solar</text>
+
+                        <!-- SOLAR PANEL 2 -->
+                        <rect x="160" y="30" width="100" height="60" rx="4" fill="#0f2744" stroke="#f59e0b" stroke-width="1.5"/>
+                        <line x1="180" y1="30" x2="180" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="200" y1="30" x2="200" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="220" y1="30" x2="220" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="240" y1="30" x2="240" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="160" y1="50" x2="260" y2="50" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="160" y1="70" x2="260" y2="70" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <text x="210" y="57" text-anchor="middle" fill="#f59e0b" font-size="9" font-family="sans-serif" font-weight="700">PANEL 2</text>
+                        <text x="210" y="71" text-anchor="middle" fill="#64748b" font-size="8" font-family="sans-serif">Rich Solar</text>
+
+                        <!-- SOLAR PANEL 3 -->
+                        <rect x="300" y="30" width="100" height="60" rx="4" fill="#0f2744" stroke="#f59e0b" stroke-width="1.5"/>
+                        <line x1="320" y1="30" x2="320" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="340" y1="30" x2="340" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="360" y1="30" x2="360" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="380" y1="30" x2="380" y2="90" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="300" y1="50" x2="400" y2="50" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <line x1="300" y1="70" x2="400" y2="70" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>
+                        <text x="350" y="57" text-anchor="middle" fill="#f59e0b" font-size="9" font-family="sans-serif" font-weight="700">PANEL 3</text>
+                        <text x="350" y="71" text-anchor="middle" fill="#64748b" font-size="8" font-family="sans-serif">Rich Solar</text>
+
+                        <!-- WIRE from panels to combiner/MPPT -->
+                        <line x1="70" y1="90" x2="70" y2="108" stroke="#f59e0b" stroke-width="1.5"/>
+                        <line x1="210" y1="90" x2="210" y2="108" stroke="#f59e0b" stroke-width="1.5"/>
+                        <line x1="350" y1="90" x2="350" y2="108" stroke="#f59e0b" stroke-width="1.5"/>
+                        <line x1="70" y1="108" x2="350" y2="108" stroke="#f59e0b" stroke-width="1.5"/>
+                        <line x1="210" y1="108" x2="210" y2="124" stroke="#f59e0b" stroke-width="2"/>
+                        <polygon points="210,128 204,118 216,118" fill="#f59e0b"/>
+
+                        <!-- MPPT CHARGE CONTROLLER -->
+                        <rect x="90" y="132" width="240" height="64" rx="6" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+                        <text x="210" y="154" text-anchor="middle" fill="#93c5fd" font-size="10" font-family="sans-serif" font-weight="700">VICTRON SMART SOLAR MPPT</text>
+                        <text x="210" y="170" text-anchor="middle" fill="#475569" font-size="9" font-family="sans-serif">Charge Controller</text>
+                        <text x="210" y="185" text-anchor="middle" fill="#334155" font-size="8" font-family="sans-serif">Maximum Power Point Tracking</text>
+
+                        <!-- WIRE MPPT to Battery -->
+                        <line x1="210" y1="196" x2="210" y2="228" stroke="#3b82f6" stroke-width="2"/>
+                        <polygon points="210,232 204,222 216,222" fill="#3b82f6"/>
+
+                        <!-- Shore Power input wire -->
+                        <line x1="90" y1="164" x2="40" y2="164" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,3"/>
+                        <rect x="16" y="150" width="24" height="28" rx="3" fill="#1e293b" stroke="#8b5cf6" stroke-width="1"/>
+                        <text x="28" y="164" text-anchor="middle" fill="#a78bfa" font-size="7" font-family="sans-serif" font-weight="700">SHORE</text>
+                        <text x="28" y="174" text-anchor="middle" fill="#475569" font-size="7" font-family="sans-serif">POWER</text>
+
+                        <!-- Shore power goes to MultiPlus via dashed line -->
+                        <line x1="40" y1="164" x2="40" y2="340" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.5"/>
+                        <line x1="40" y1="340" x2="86" y2="340" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.5"/>
+
+                        <!-- BATTERY BANK -->
+                        <rect x="60" y="236" width="300" height="72" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+                        <text x="210" y="261" text-anchor="middle" fill="#6ee7b7" font-size="10" font-family="sans-serif" font-weight="700">EPOCH LITHIUM BATTERY BANK</text>
+                        <text x="210" y="277" text-anchor="middle" fill="#475569" font-size="9" font-family="sans-serif">LiFePO4 &mdash; Authorized Epoch Dealer</text>
+                        <!-- battery icons -->
+                        <rect x="80" y="286" width="28" height="12" rx="2" fill="#10b981" opacity="0.3"/>
+                        <rect x="85" y="283" width="5" height="3" rx="1" fill="#10b981" opacity="0.4"/>
+                        <rect x="114" y="286" width="28" height="12" rx="2" fill="#10b981" opacity="0.3"/>
+                        <rect x="119" y="283" width="5" height="3" rx="1" fill="#10b981" opacity="0.4"/>
+                        <rect x="148" y="286" width="28" height="12" rx="2" fill="#10b981" opacity="0.3"/>
+                        <rect x="153" y="283" width="5" height="3" rx="1" fill="#10b981" opacity="0.4"/>
+                        <text x="250" y="297" text-anchor="start" fill="#334155" font-size="8" font-family="sans-serif">Custom bank sizing</text>
+
+                        <!-- WIRE Battery to Multiplus -->
+                        <line x1="210" y1="308" x2="210" y2="338" stroke="#10b981" stroke-width="2"/>
+                        <polygon points="210,342 204,332 216,332" fill="#10b981"/>
+
+                        <!-- VICTRON MULTIPLUS -->
+                        <rect x="56" y="346" width="308" height="72" rx="6" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+                        <text x="210" y="369" text-anchor="middle" fill="#c4b5fd" font-size="10" font-family="sans-serif" font-weight="700">VICTRON MULTIPLUS INVERTER/CHARGER</text>
+                        <text x="210" y="385" text-anchor="middle" fill="#475569" font-size="9" font-family="sans-serif">DC &rarr; AC &nbsp;|&nbsp; Shore Power Charging &nbsp;|&nbsp; Transfer Switch</text>
+                        <text x="210" y="408" text-anchor="middle" fill="#334155" font-size="8" font-family="sans-serif">MultiPlus &amp; MultiPlus II Available</text>
+
+                        <!-- Cerbo GX monitor (right) -->
+                        <rect x="342" y="234" width="68" height="44" rx="5" fill="#1e293b" stroke="#f97316" stroke-width="1.2"/>
+                        <text x="376" y="252" text-anchor="middle" fill="#fb923c" font-size="8" font-family="sans-serif" font-weight="700">CERBO GX</text>
+                        <text x="376" y="264" text-anchor="middle" fill="#475569" font-size="7" font-family="sans-serif">System Monitor</text>
+                        <text x="376" y="274" text-anchor="middle" fill="#334155" font-size="7" font-family="sans-serif">5&rdquo; / 7&rdquo; Touch</text>
+                        <!-- wire from battery to cerbo -->
+                        <line x1="342" y1="256" x2="360" y2="256" stroke="#f97316" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+
+                        <!-- Wire from Multiplus to AC loads -->
+                        <line x1="130" y1="418" x2="90" y2="468" stroke="#8b5cf6" stroke-width="2"/>
+                        <polygon points="90,472 84,462 96,462" fill="#8b5cf6"/>
+
+                        <!-- Wire from Battery to DC loads -->
+                        <line x1="290" y1="418" x2="330" y2="468" stroke="#f59e0b" stroke-width="2"/>
+                        <polygon points="330,472 324,462 336,462" fill="#f59e0b"/>
+
+                        <!-- AC LOADS box -->
+                        <rect x="24" y="476" width="132" height="56" rx="6" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+                        <text x="90" y="498" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-family="sans-serif" font-weight="700">AC LOADS</text>
+                        <text x="90" y="513" text-anchor="middle" fill="#475569" font-size="8.5" font-family="sans-serif">A/C &nbsp;|&nbsp; Microwave</text>
+                        <text x="90" y="525" text-anchor="middle" fill="#475569" font-size="8.5" font-family="sans-serif">Outlets &nbsp;|&nbsp; Appliances</text>
+
+                        <!-- DC LOADS box -->
+                        <rect x="264" y="476" width="132" height="56" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+                        <text x="330" y="498" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-family="sans-serif" font-weight="700">12V DC LOADS</text>
+                        <text x="330" y="513" text-anchor="middle" fill="#475569" font-size="8.5" font-family="sans-serif">Lights &nbsp;|&nbsp; Fans &nbsp;|&nbsp; Pumps</text>
+                        <text x="330" y="525" text-anchor="middle" fill="#475569" font-size="8.5" font-family="sans-serif">12V Outlets &nbsp;|&nbsp; USB</text>
+
+                        <!-- Legend -->
+                        <text x="210" y="555" text-anchor="middle" fill="#1e293b" font-size="8" font-family="sans-serif">&#9644;&#9644; Shore Power &nbsp;&#9644;&#9644; Cerbo monitor wire &nbsp;&mdash; Power flow</text>
+                    </svg>
+                    <p style="font-size:11px; color:#334155; text-align:center; margin-top:12px;">Diagram illustrates a typical system. Every installation is custom-configured for your RV.</p>
+                </div>
+                <div class="info-box">
+                    <strong>Custom Fitted for Your RV:</strong> Panel count, battery capacity, inverter size, charge controller, and wiring are all spec'd specifically for your rig, your roof, and how you use power. Call Scott to talk through your system.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CUSTOM FITTED -->
+<section class="custom-section" id="custom">
+    <div class="section-inner">
+        <div class="section-header" style="text-align:center; max-width:620px; margin:0 auto 56px;">
+            <div class="section-label" style="color:var(--amber);">The Custom Fitted Difference</div>
+            <h2 style="color:white;">No Two RVs Are the Same.<br>Your System Shouldn't Be Either.</h2>
+        </div>
+        <div class="custom-grid">
+            <div class="custom-card">
+                <span class="custom-card-icon">&#128290;</span>
+                <h3>Designed for Your Rig</h3>
+                <p>Every system is engineered around your specific RV model, roof layout, battery compartment, and electrical panel. Nothing is generic, nothing is off-the-shelf.</p>
+            </div>
+            <div class="custom-card">
+                <span class="custom-card-icon">&#128507;</span>
+                <h3>Matched to How You Travel</h3>
+                <p>Full-time boondocker? Weekend camper? Snowbird chasing warm weather? Your power needs are unique to you &mdash; your system should reflect your actual lifestyle.</p>
+            </div>
+            <div class="custom-card">
+                <span class="custom-card-icon">&#128295;</span>
+                <h3>Installed Right the First Time</h3>
+                <p>Clean wiring, proper fusing, everything labeled. Scott does the work himself &mdash; no crews, no subcontractors. One tech, accountable for every wire.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-label">All Services</div>
+            <h2>Everything Your RV Needs. On-Site.</h2>
+            <p class="section-desc">Scott comes to your campsite or driveway. No need to leave your RV at a shop for days. Most repairs are completed in a single visit.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">&#9728;&#65039;</span>
+                <h3>Solar Systems</h3>
+                <ul class="service-list">
+                    <li>Full custom system design &amp; installation</li>
+                    <li>Victron Energy electronics &amp; monitoring</li>
+                    <li>Epoch lithium battery installation</li>
+                    <li>Smart Solar MPPT charge controllers</li>
+                    <li>Cerbo GX system monitor setup</li>
+                    <li>Micro-Air EasyStart soft starter</li>
+                    <li>Micro-Air EasyTouch thermostat</li>
+                    <li>Remote DIY coaching</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#9889;</span>
+                <h3>Electrical Systems</h3>
+                <ul class="service-list">
+                    <li>12V DC electrical specialist</li>
+                    <li>120V AC system repair</li>
+                    <li>Converter &amp; inverter repair</li>
+                    <li>Battery charger troubleshooting</li>
+                    <li>On-board electronics diagnosis</li>
+                    <li>Backup camera installation</li>
+                    <li>Entertainment system upgrades</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#128225;</span>
+                <h3>Connectivity</h3>
+                <ul class="service-list">
+                    <li>TV antenna systems</li>
+                    <li>Satellite dish installation</li>
+                    <li>Cell signal boosters</li>
+                    <li>WiFi extenders &amp; routers</li>
+                    <li>Entertainment system upgrades</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#128295;</span>
+                <h3>General RV Repair</h3>
+                <ul class="service-list">
+                    <li>RV appliance repair (all brands)</li>
+                    <li>Refrigerator service &amp; repair</li>
+                    <li>Water heater repair</li>
+                    <li>Plumbing &amp; water pump repair</li>
+                    <li>Rain leak detection &amp; sealing</li>
+                    <li>Fan-Tastic Vent installation</li>
+                    <li>General RV improvements</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#127777;&#65039;</span>
+                <h3>Climate Systems</h3>
+                <ul class="service-list">
+                    <li>Micro-Air EasyStart A/C soft starter</li>
+                    <li>EasyTouch RV thermostat install</li>
+                    <li>A/C system diagnosis &amp; repair</li>
+                    <li>Furnace &amp; heating service</li>
+                    <li>Roof vent fan installation</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">&#128640;</span>
+                <h3>Updates &amp; Upgrades</h3>
+                <ul class="service-list">
+                    <li>Lead-acid to lithium conversion</li>
+                    <li>Inverter upgrades</li>
+                    <li>System monitoring adds</li>
+                    <li>Solar system expansion</li>
+                    <li>Appliance modernization</li>
+                    <li>Wiring improvements</li>
+                </ul>
+            </div>
+        </div>
+        <div class="info-box" style="margin-top:28px;">
+            <strong>Note:</strong> Pre-purchase inspections and propane system service are currently unavailable in Oregon. Both are available during Scott&rsquo;s five months in Arizona (November&ndash;March) at Voyager RV Resort, Tucson.
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery" style="padding:88px 24px;">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-label" style="color:var(--amber);">Solar Gallery</div>
+            <h2 style="color:white;">Real Installs. Real RVs.</h2>
+            <p class="section-desc" style="color:#94a3b8;">Custom solar systems installed on-site along the Oregon Coast and in the Sonoran Desert.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item wide">
+                <img src="https://images.unsplash.com/photo-1626680114529-3f6ffa002b80?w=1000&auto=format&fit=crop&q=80" alt="RV parked in scenic location" loading="lazy">
+                <div class="gallery-item-overlay"><div class="gallery-item-label">Custom Solar Install &mdash; Oregon Coast</div></div>
+            </div>
+            <div class="gallery-item tall">
+                <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=700&auto=format&fit=crop&q=80" alt="Solar panels" loading="lazy">
+                <div class="gallery-item-overlay"><div class="gallery-item-label">Rich Solar Panels &mdash; Roof Mount</div></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1592351763700-b9b35a6465ea?w=700&auto=format&fit=crop&q=80" alt="RV on green grass" loading="lazy">
+                <div class="gallery-item-overlay"><div class="gallery-item-label">Full System Upgrade</div></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=700&auto=format&fit=crop&q=80" alt="Solar panel array" loading="lazy">
+                <div class="gallery-item-overlay"><div class="gallery-item-label">Victron MPPT &amp; Panel Array</div></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1588132537312-54a898067dd4?w=700&auto=format&fit=crop&q=80" alt="RV in Arizona desert" loading="lazy">
+                <div class="gallery-item-overlay"><div class="gallery-item-label">Desert Boondocking Setup &mdash; Tucson</div></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1602966291194-30c55717c607?w=700&auto=format&fit=crop&q=80" alt="Oregon coast forest" loading="lazy">
+                <div class="gallery-item-overlay"><div class="gallery-item-label">Oregon Coast Service Area</div></div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:40px;">
+            <a href="tel:8315883148" class="btn-primary" style="justify-content:center; display:inline-flex;">&#128222; Call to Discuss Your Build: (831) 588-3148</a>
+        </div>
+    </div>
+</section>
+
+<!-- PRE-PURCHASE INSPECTIONS -->
+<section id="inspections" style="background:white; padding:88px 24px;">
+    <div class="section-inner">
+        <div class="inspections-grid">
+            <div>
+                <div class="section-label">Pre-Purchase Inspections</div>
+                <h2>Don&rsquo;t Buy an RV Without a Professional Inspection</h2>
+                <p class="section-desc" style="margin-bottom:28px;">A pre-purchase inspection from a Certified Master RV Technician can save you thousands. Scott checks all major systems before you sign.</p>
+                <ul class="component-list">
+                    <li class="component-item">
+                        <div class="component-icon">&#128268;</div>
+                        <div>
+                            <div class="component-name">Full Electrical System Check</div>
+                            <div class="component-desc">12V and 120V systems, converter/inverter condition, battery health, and solar if present.</div>
+                        </div>
+                    </li>
+                    <li class="component-item">
+                        <div class="component-icon">&#128166;</div>
+                        <div>
+                            <div class="component-name">Plumbing &amp; Water Systems</div>
+                            <div class="component-desc">Water pump, supply lines, fittings, water heater condition, and freshwater tank.</div>
+                        </div>
+                    </li>
+                    <li class="component-item">
+                        <div class="component-icon">&#127968;</div>
+                        <div>
+                            <div class="component-name">Appliance Function Testing</div>
+                            <div class="component-desc">Refrigerator, stove, microwave, furnace, A/C, and all onboard appliances tested under load.</div>
+                        </div>
+                    </li>
+                    <li class="component-item">
+                        <div class="component-icon">&#128269;</div>
+                        <div>
+                            <div class="component-name">Leak &amp; Moisture Inspection</div>
+                            <div class="component-desc">Roof, slide seals, windows, and underbelly checked for water intrusion damage &mdash; the most common hidden RV problem.</div>
+                        </div>
+                    </li>
+                </ul>
+                <div class="info-box" style="margin-top:16px;"><strong>Currently unavailable in Oregon.</strong> Available during Scott&rsquo;s five months in Arizona (November&ndash;March) at Voyager RV Resort, Tucson. Call to discuss your timeline.</div>
+            </div>
+            <div class="inspect-callout">
+                <span class="icon">&#128269;</span>
+                <h3>Schedule Your Inspection</h3>
+                <p>Don&rsquo;t rely on a seller&rsquo;s word. Get an independent professional assessment from a Certified Master RV Technician before you commit.</p>
+                <a href="tel:8315883148" class="btn-primary" style="justify-content:center; width:100%;">&#128222; Call Scott to Schedule</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BRANDS & PARTNERS -->
+<section id="brands" style="background:var(--gray-100); padding:88px 24px;">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-label">Equipment &amp; Brands</div>
+            <h2>The Best Components. Expertly Installed.</h2>
+            <p class="section-desc">Scott installs and services products he trusts &mdash; equipment that performs reliably for years in real-world RV conditions.</p>
+        </div>
+        <div class="brands-grid">
+            <div class="brand-card featured">
+                <div class="brand-badge">Authorized Dealer</div>
+                <div class="brand-name">Epoch Batteries</div>
+                <div class="brand-desc">LiFePO4 lithium iron phosphate batteries. Longer cycle life, lighter weight, and more usable capacity than any lead-acid alternative.</div>
+            </div>
+            <div class="brand-card featured">
+                <div class="brand-badge">11-Year Expert</div>
+                <div class="brand-name">Victron Energy</div>
+                <div class="brand-desc">MultiPlus inverter/chargers, Smart Solar MPPT controllers, Cerbo GX monitors, Battery Monitors, and DC-DC chargers.</div>
+            </div>
+            <div class="brand-card featured">
+                <div class="brand-badge">Dealer-Installer</div>
+                <div class="brand-name">Micro-Air</div>
+                <div class="brand-desc">EasyStart soft starter and EasyTouch thermostat. Authorized dealer. Run your A/C on battery power &mdash; the EasyStart makes it possible.</div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-badge gray">Solar Panels</div>
+                <div class="brand-name">Rich Solar</div>
+                <div class="brand-desc">High-efficiency monocrystalline panels. Sized and positioned for maximum output on your specific roof layout.</div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Dometic</div>
+                <div class="brand-desc">Refrigerators, A/C units, and climate systems. Sales and service.</div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Atwood / Suburban</div>
+                <div class="brand-desc">Water heater and furnace service and repair. Common parts stocked.</div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Fan-Tastic Vent</div>
+                <div class="brand-desc">Roof vent fan installation. Dramatically improves ventilation and comfort.</div>
+            </div>
+            <div class="brand-card">
+                <div class="brand-name">Dinosaur Electronics</div>
+                <div class="brand-desc">Replacement circuit boards for RV refrigerators and electronics.</div>
+            </div>
+        </div>
+
+        <!-- AM SOLAR CALLOUT -->
+        <div class="am-solar-callout">
+            <div class="quote-icon">&ldquo;</div>
+            <div>
+                <p>Scott is a former authorized dealer and installer for AM Solar. He has deep respect for AM Solar and the work they&rsquo;ve done advancing quality RV solar solutions. Their commitment to craftsmanship and doing things right shaped the way Scott designs and installs every system today. While AM Solar is no longer part of his current dealer lineup, the standards they set remain central to how he operates.</p>
+                <cite>Scott Harris &mdash; Previous Authorized AM Solar Dealer &amp; Installer</cite>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONSULTING -->
+<section class="consulting-section" id="consulting" style="background:white;">
+    <div class="section-inner">
+        <div class="consulting-grid">
+            <div>
+                <div class="section-label">Consulting &amp; Remote Coaching</div>
+                <h2>Expert Guidance for Your RV Solar Project</h2>
+                <p class="section-desc">Not near Newport or Tucson? Scott offers remote consulting and DIY coaching to help you plan, spec, or troubleshoot your own system from anywhere.</p>
+                <ul class="option-list">
+                    <li class="option-item">
+                        <div class="option-num">1</div>
+                        <div>
+                            <h4>System Design Consultation</h4>
+                            <p>Discuss your RV, travel style, and power needs. Scott helps you spec the right components for your exact situation &mdash; no overselling, no undersizing.</p>
+                        </div>
+                    </li>
+                    <li class="option-item">
+                        <div class="option-num">2</div>
+                        <div>
+                            <h4>DIY Remote Coaching</h4>
+                            <p>Already bought your components? Scott can walk you through installation step by step over phone or video &mdash; with 11 years of hands-on Victron experience guiding you.</p>
+                        </div>
+                    </li>
+                    <li class="option-item">
+                        <div class="option-num">3</div>
+                        <div>
+                            <h4>Victron System Troubleshooting</h4>
+                            <p>Victron system acting up? Weird readings, battery not charging, inverter faulting? Scott can diagnose remotely and walk you through the fix.</p>
+                        </div>
+                    </li>
+                    <li class="option-item">
+                        <div class="option-num">4</div>
+                        <div>
+                            <h4>System Audit &amp; Optimization</h4>
+                            <p>Have an existing solar setup that&rsquo;s underperforming? Scott can review your configuration, identify problems, and recommend targeted improvements.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="consult-cta-box">
+                <h3>Ready to Talk?</h3>
+                <p>Call Scott directly to discuss your project. No forms, no waiting &mdash; just a real conversation with someone who has installed and serviced hundreds of RV solar systems.</p>
+                <a href="tel:8315883148" class="btn-primary" style="justify-content:center; width:100%; margin-bottom:16px;">&#128222; (831) 588-3148</a>
+                <p style="font-size:13px; color:var(--gray-600); text-align:center;">By appointment only. Leave a message &mdash; Scott will call you back.</p>
+                <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--gray-200);">
+                    <div style="font-size:11px; font-weight:700; color:var(--navy); margin-bottom:12px; text-transform:uppercase; letter-spacing:1px;">What to have ready when you call:</div>
+                    <ul class="ready-list">
+                        <li>Your RV year, make, and model</li>
+                        <li>Current battery and electrical setup</li>
+                        <li>How and where you typically camp</li>
+                        <li>Appliances you want to run on battery</li>
+                        <li>Any existing solar equipment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SCOTT -->
+<section class="about-section" id="about">
+    <div class="section-inner">
+        <div class="about-grid">
+            <div>
+                <div class="section-label">About Scott Harris</div>
+                <h2>11 Years. One Standard of Work.</h2>
+                <p class="section-desc">Scott Harris is the owner and sole technician of Urgent Care RV Repair &amp; Solar. He splits his year between Newport, Oregon (five months) and Tucson, Arizona (five months) &mdash; serving RVers on the Oregon Central Coast and in the Sonoran Desert.</p>
+                <ul class="credentials-list">
+                    <li class="credential-item">
+                        <span class="credential-check">&#9733;</span>
+                        <div class="credential-text"><strong>RVTC Certified Master RV Technician</strong> &mdash; the highest certification level in the RV service industry</div>
+                    </li>
+                    <li class="credential-item">
+                        <span class="credential-check">&#9733;</span>
+                        <div class="credential-text"><strong>Certified Solar Installer</strong> (2011&ndash;2014)</div>
+                    </li>
+                    <li class="credential-item">
+                        <span class="credential-check">&#9733;</span>
+                        <div class="credential-text"><strong>Apple Certified Macintosh Technician</strong> &mdash; deep electronic systems expertise</div>
+                    </li>
+                    <li class="credential-item">
+                        <span class="credential-check">&#9733;</span>
+                        <div class="credential-text"><strong>11 Years of Victron Energy</strong> hands-on training, installation, and field experience</div>
+                    </li>
+                    <li class="credential-item">
+                        <span class="credential-check">&#9733;</span>
+                        <div class="credential-text"><strong>Previous Authorized AM Solar Dealer &amp; Installer</strong> &mdash; trained in AM Solar&rsquo;s rigorous installation standards; deep respect for what they built</div>
+                    </li>
+                    <li class="credential-item">
+                        <span class="credential-check">&#9733;</span>
+                        <div class="credential-text"><strong>Authorized Epoch Battery Dealer</strong> &mdash; current dealer for Epoch LiFePO4 lithium batteries</div>
+                    </li>
+                    <li class="credential-item">
+                        <span class="credential-check">&#9733;</span>
+                        <div class="credential-text"><strong>Fully Insured</strong></div>
+                    </li>
+                </ul>
+                <div class="service-area-box">
+                    <h4>Where Scott Works</h4>
+                    <p><strong style="color:white;">Five months in Oregon</strong> (May&ndash;October) &mdash; Newport &amp; the Central Coast, Yachats to Lincoln City. Based at Port of Newport RV Park.</p>
+                    <p style="margin-top:10px;"><strong style="color:white;">Five months in Arizona</strong> (November&ndash;March) &mdash; Tucson, Voyager RV Resort. Same phone number year-round.</p>
+                </div>
+            </div>
+            <div>
+                <div class="location-split">
+                    <div class="location-card">
+                        <img src="https://images.unsplash.com/photo-1602966291194-30c55717c607?w=600&auto=format&fit=crop&q=80" alt="Oregon Coast" loading="lazy">
+                        <div class="location-card-info">
+                            <div class="location-card-season">May &ndash; October</div>
+                            <div class="location-card-place">Newport, Oregon</div>
+                            <div class="location-card-sub">Port of Newport RV Park &middot; Oregon Central Coast</div>
+                        </div>
+                    </div>
+                    <div class="location-card">
+                        <img src="https://images.unsplash.com/photo-1588132537312-54a898067dd4?w=600&auto=format&fit=crop&q=80" alt="Tucson Arizona desert" loading="lazy">
+                        <div class="location-card-info">
+                            <div class="location-card-season">November &ndash; March</div>
+                            <div class="location-card-place">Tucson, Arizona</div>
+                            <div class="location-card-sub">Voyager RV Resort &middot; Sonoran Desert</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-info-card" style="margin-top:16px;">
+                    <div class="about-info-card-label">How Scott Works</div>
+                    <p>Scott operates by appointment only and comes directly to your campsite or driveway. He carries common repair parts in his vehicle, and most repairs are completed in a single visit &mdash; no leaving your RV at a shop for days waiting in a queue.</p>
+                </div>
+                <div class="about-info-card">
+                    <div class="about-info-card-label">Specialty: 12V DC &amp; Electrical Systems</div>
+                    <p>While Scott handles all aspects of RV repair, his deep specialty is 12-volt DC and 120-volt AC electrical systems &mdash; the heart of any RV solar installation. This is where his expertise and Victron knowledge sets him apart from general RV technicians.</p>
+                </div>
+                <div class="about-info-card">
+                    <div class="about-info-card-label">One Tech. No Crews.</div>
+                    <p>Scott does every job himself. No subcontractors, no rotating technicians. When you call Urgent Care RV Repair, you get Scott &mdash; the same person every time, fully accountable for every wire.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BADGES STRIP -->
+<div class="badges-strip">
+    <div class="badges-strip-inner">
+        <div class="badge-item"><div class="badge-title">RVTC Certified</div><div class="badge-sub">Master RV Technician</div></div>
+        <div class="badge-item"><div class="badge-title">Certified Solar</div><div class="badge-sub">Installer 2011&ndash;2014</div></div>
+        <div class="badge-item"><div class="badge-title">Victron Expert</div><div class="badge-sub">11 Years Experience</div></div>
+        <div class="badge-item"><div class="badge-title">Epoch Dealer</div><div class="badge-sub">Authorized Dealer</div></div>
+        <div class="badge-item"><div class="badge-title">AM Solar</div><div class="badge-sub">Previous Auth. Dealer</div></div>
+        <div class="badge-item"><div class="badge-title">Fully Insured</div><div class="badge-sub">Licensed &amp; Protected</div></div>
+    </div>
+</div>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+    <div class="section-inner">
+        <h2>Ready to Go Solar? Let&rsquo;s Talk.</h2>
+        <p>Call Scott directly to discuss your RV and your goals. Every system is custom-fitted &mdash; no packages, no price lists, just the right system for your rig.</p>
+        <a href="tel:8315883148" class="btn-cta-dark">&#128222; Call Scott: (831) 588-3148</a>
+        <div class="cta-note">By appointment only &nbsp;&middot;&nbsp; Mobile &amp; On-Site &nbsp;&middot;&nbsp; Oregon &amp; Arizona &nbsp;&middot;&nbsp; Five Months Each</div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <div class="section-inner">
+        <div class="contact-grid">
+            <div>
+                <div class="section-label">Contact</div>
+                <h2>Get in Touch With Scott</h2>
+                <p class="section-desc">No online forms. No quote requests. Just call &mdash; Scott answers his own phone and will talk through your project personally.</p>
+                <ul class="contact-info-list">
+                    <li class="contact-info-item">
+                        <span class="contact-info-icon">&#128222;</span>
+                        <div>
+                            <div class="contact-info-label">Phone</div>
+                            <div class="contact-info-value">(831) 588-3148</div>
+                            <div class="contact-info-sub">Scott&rsquo;s direct line &mdash; leave a message if no answer, he&rsquo;ll call back</div>
+                        </div>
+                    </li>
+                    <li class="contact-info-item">
+                        <span class="contact-info-icon">&#127795;</span>
+                        <div>
+                            <div class="contact-info-label">Oregon &mdash; Five Months (May&ndash;Oct)</div>
+                            <div class="contact-info-value">Newport, Oregon</div>
+                            <div class="contact-info-sub">Port of Newport RV Park &nbsp;&middot;&nbsp; Yachats to Lincoln City</div>
+                        </div>
+                    </li>
+                    <li class="contact-info-item">
+                        <span class="contact-info-icon">&#127774;</span>
+                        <div>
+                            <div class="contact-info-label">Arizona &mdash; Five Months (Nov&ndash;Mar)</div>
+                            <div class="contact-info-value">Tucson, Arizona</div>
+                            <div class="contact-info-sub">Voyager RV Resort &nbsp;&middot;&nbsp; Same phone number year-round</div>
+                        </div>
+                    </li>
+                    <li class="contact-info-item">
+                        <span class="contact-info-icon">&#128197;</span>
+                        <div>
+                            <div class="contact-info-label">Service Model</div>
+                            <div class="contact-info-value">By Appointment Only</div>
+                            <div class="contact-info-sub">Mobile on-site &mdash; Scott comes to your location</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="contact-callout">
+                <h3>Call to Schedule</h3>
+                <p>Ready to talk solar, electrical, or RV repair? Call Scott directly. No forms, no waiting for an email.</p>
+                <a href="tel:8315883148" class="big-phone">(831) 588-3148</a>
+                <a href="tel:8315883148" class="btn-call">&#128222; Call Scott Now</a>
+                <p class="appt-note">Mobile &amp; on-site service only &nbsp;&middot;&nbsp; Appointment required<br>Leave a message &mdash; he will call you back</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">Urgent Care <span>RV Repair &amp; Solar</span></div>
+        <div class="footer-links">
+            <a href="#solar">Solar</a>
+            <a href="#services">Services</a>
+            <a href="#consulting">Consulting</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-copy">&copy; 2025 Urgent Care RV Repair, Inc. &nbsp;&middot;&nbsp; Oregon &amp; Arizona &nbsp;&middot;&nbsp; No cookies collected</div>
+    </div>
+</footer>
+
+</body>
+</html>
